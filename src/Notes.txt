@@ -1,0 +1,147 @@
+1=>class based component vs functional based component 
+    Class-based Components vs Functional Components in React
+--------------------------------------------------------
+
+1. Syntax & Definition
+- Class Component: Uses ES6 class syntax, extends React.Component, must have render() method.
+- Functional Component: Simple JavaScript function returning JSX. With React 16.8+, Hooks allow state and lifecycle.
+
+2. State Management
+- Class: Uses this.state and updated via this.setState().
+- Functional: Uses useState() hook for managing state.
+
+3. Lifecycle Methods
+- Class: Uses lifecycle methods like componentDidMount, componentDidUpdate, componentWillUnmount.
+- Functional: Uses useEffect() hook to handle lifecycle logic.
+
+4. Props
+- Class: Accessed using this.props.
+- Functional: Passed directly as function arguments (can destructure).
+
+5. Performance
+- Earlier: Functional were stateless and lightweight.
+- Now: Both have similar performance, but functional are preferred due to simplicity.
+
+6. Binding
+- Class: Requires binding of 'this' in constructor or arrow functions.
+- Functional: No 'this', so no binding required.
+
+7. Code Simplicity
+- Class: Verbose, more boilerplate.
+- Functional: Cleaner, shorter, easier to read.
+
+8. Modern Trend
+- Before React 16.8: Class components needed for state and lifecycle.
+- After React 16.8: Functional components with Hooks can do everything class components can.
+- Today: Functional components are the standard.
+
+Quick Comparison Table
+----------------------
+Feature              | Class Component        | Functional Component
+---------------------|------------------------|-------------------------
+Syntax               | class + render()       | function returning JSX
+State                | this.state, setState   | useState hook
+Lifecycle            | lifecycle methods      | useEffect hook
+Props                | this.props             | function arguments
+Binding (this)       | Required               | Not required
+Code Length          | More boilerplate       | Cleaner, concise
+Modern Usage         | Legacy, less used      | Preferred (default)
+
+Short Interview Answer
+----------------------
+Class components are ES6 classes that extend React.Component,
+use this.state and lifecycle methods. Functional components are simple functions
+that use Hooks like useState and useEffect for state and lifecycle. 
+Today, functional components are preferred because they are simpler, 
+avoid 'this' binding issues, and are the modern standard.
+
+React Notes
+===========
+
+1. Hooks
+--------
+- Hooks are special functions in React that let you "hook into" state and lifecycle features in functional components.
+- Common hooks:
+  - useState: For managing state.
+  - useEffect: For lifecycle methods (componentDidMount, update, unmount).
+  - useContext: For context API (global state).
+  - useRef: For accessing DOM nodes or persisting values.
+- Example:
+  const [count, setCount] = useState(0);
+
+2. Props
+--------
+- Props (short for properties) are used to pass data from parent component to child component.
+- Props are read-only (immutable).
+- In functional components, props are received as function arguments.
+- Example:
+  <User name="Janmejay" age={21} />
+  function User({ name, age }) { return <h1>{name} - {age}</h1>; }
+
+3. Conditional Rendering
+------------------------
+- Rendering UI based on conditions.
+- Methods:
+  - if/else
+  - Ternary operator (condition ? true : false)
+  - Logical AND (condition && element)
+  - Switch for multiple cases
+- Example:
+  {isLoggedIn ? <p>Welcome</p> : <p>Please log in</p>}
+
+4. Event Handler
+----------------
+- Functions that handle user actions like click, change, submit, etc.
+- Example:
+  function handleClick() { alert("Clicked!"); }
+  <button onClick={handleClick}>Click</button>
+
+5. Event Handler Binding
+------------------------
+- In class components, 'this' needs to be bound for event handlers.
+- Ways:
+  - Bind in constructor: this.method = this.method.bind(this);
+  - Use arrow functions: method = () => { ... }
+  - Avoid inline bind (performance issue).
+- Functional components do not need binding (no 'this').
+
+6. Method as Props
+------------------
+- Passing a function from parent to child component via props.
+- Useful for communication from child to parent.
+- Example:
+  function Parent() {
+    function handleData(data) { console.log(data); }
+    return <Child sendData={handleData} />;
+  }
+  function Child({ sendData }) {
+    return <button onClick={() => sendData("Hello")}>Send</button>;
+  }
+
+7. Map
+------
+- JavaScript method used to iterate over arrays and return new arrays.
+- In React, commonly used to render lists of elements.
+- Example:
+  const items = ["A", "B", "C"];
+  items.map(item => <p>{item}</p>);
+
+8. List Rendering
+-----------------
+- Rendering multiple elements using array map function.
+- Each element must have a unique 'key' prop for performance and identity.
+- Example:
+  const users = [{id:1, name:"A"}, {id:2, name:"B"}];
+  users.map(u => <li key={u.id}>{u.name}</li>);
+
+9. Lists and Keys
+-----------------
+- Lists: Multiple elements rendered dynamically from arrays.
+- Keys: Special attribute to help React identify which items changed, added, or removed.
+- Keys should be unique and stable (use id, not index when possible).
+- Example:
+  const tasks = [{id:1, task:"Learn"}, {id:2, task:"Build"}];
+  tasks.map(t => <li key={t.id}>{t.task}</li>);
+
+
+
