@@ -143,5 +143,29 @@ React Notes
   const tasks = [{id:1, task:"Learn"}, {id:2, task:"Build"}];
   tasks.map(t => <li key={t.id}>{t.task}</li>);
 
+Index as Key in React
+---------------------
+- In list rendering, each element needs a unique "key" prop for React to track changes efficiently.
+- Sometimes developers use the array index as the key:
+  Example:
+    const items = ["A", "B", "C"];
+    items.map((item, index) => <li key={index}>{item}</li>);
+
+When to use index as key:
+- If the list is static (items do not change, reorder, or get deleted).
+- Small lists where performance issues are negligible.
+
+Why index as key is not recommended:
+- Keys should uniquely identify elements.
+- If list items are reordered, inserted, or removed, using index may cause:
+  - Wrong elements being updated.
+  - Bugs in controlled components (like form inputs).
+  - Performance issues because React cannot properly reuse DOM nodes.
+
+Best practice:
+- Use a stable and unique id (like item.id) as the key.
+  Example:
+    const users = [{id:1, name:"A"}, {id:2, name:"B"}];
+    users.map(user => <li key={user.id}>{user.name}</li>);
 
 

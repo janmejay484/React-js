@@ -1,6 +1,7 @@
 import './App.css';
+import Form from './components/Form';
 // import ConditionalRender from './components/ConditionalRender';
-import NameList from './components/NameList';
+// import NameList from './components/NameList';
 // import EventBind from './components/EventBind';
 // import ParentComponent from './components/ParentComponent';
 // import FunctionClick from './components/FunctionClick';
@@ -14,7 +15,9 @@ import NameList from './components/NameList';
 function App() {
   return (
     <div className="App">
-      <NameList/>
+      <Form/>
+
+      {/* <NameList/> */}
       {/* <ConditionalRender/> */}
       {/* <ParentComponent/> */}
       {/* <EventBind/> */}
